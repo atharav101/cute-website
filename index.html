@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cutiiee Question ❤️</title>
+
+<style>
+
+/* 🌈 Animated Gradient */
+
+body {
+
+margin:0;
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-family:Arial, sans-serif;
+
+overflow:hidden;
+
+background:
+linear-gradient(
+270deg,
+#ff9a9e,
+#fad0c4,
+#fbc2eb,
+#a18cd1
+);
+
+background-size:800% 800%;
+
+animation:
+gradientMove 12s ease infinite;
+
+}
+
+@keyframes gradientMove {
+
+0% {background-position:0% 50%;}
+50% {background-position:100% 50%;}
+100% {background-position:0% 50%;}
+
+}
+
+/* Glass panel */
+
+.page {
+
+padding:30px 40px;
+
+background:
+rgba(255,255,255,0.15);
+
+backdrop-filter: blur(10px);
+
+border-radius:20px;
+
+box-shadow:
+0 0 25px rgba(0,0,0,0.2);
+
+text-align:center;
+
+}
+
+/* Title */
+
+h1 {
+
+font-size:2.6rem;
+color:white;
+
+text-shadow:
+0 0 10px rgba(255,255,255,0.6),
+0 0 25px rgba(255,105,180,0.8);
+
+}
+
+/* Buttons */
+
+button {
+
+padding:16px 32px;
+font-size:20px;
+
+border:none;
+border-radius:14px;
+
+cursor:pointer;
+
+transition:
+0.15s ease;
+
+}
+
+.yesBtn {
+
+background:
+linear-gradient(
+135deg,
+#ff758c,
+#ff7eb3
+);
+
+color:white;
+
+box-shadow:
+0 6px 18px rgba(255,105,180,0.5);
+
+}
+
+#noBtn {
+
+position:fixed;
+
+background:
+linear-gradient(
+135deg,
+#ff4d4d,
+#ff0000
+);
+
+color:white;
+
+transition:
+left 0.15s ease,
+top 0.15s ease,
+transform 0.15s ease;
+
+}
+
+/* Floating hearts */
+
+@keyframes fall {
+
+to {
+
+transform:translateY(100vh);
+opacity:0;
+
+}
+
+}
+
+.message {
+
+font-size:1.8rem;
+color:white;
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="music" loop></audio>
+
+<!-- PAGE 1 -->
+
+<div id="page1" class="page">
+
+<img
+src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif"
+width="200">
+
+<h1>
+Can I ask you something cutiiee? 🥺
+</h1>
+
+<button
+class="yesBtn"
+onclick="startMusicAndGo()">
+
+Yes 💖
+
+</button>
+
+</div>
+
+<!-- PAGE 2 -->
+
+<div
+id="page2"
+class="page"
+style="display:none;">
+
+<img
+src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif"
+width="200">
+
+<h1>
+Do you love me? ❤️
+</h1>
+
+<button
+id="yesBtn"
+class="yesBtn">
+
+Yes 💖
+
+</button>
+
+<button
+id="noBtn">
+
+No 😜
+
+</button>
+
+<div
+id="msg"
+class="message">
+
+</div>
+
+</div>
+
+<script src=
+"https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js">
+</script>
+
+<script>
+
+/* 🎵 MUSIC */
+
+const music =
+document.getElementById("music");
+
+const playfulMusic = "cute.mp3";
+const intenseMusic = "intense.mp3";
+const lovelyMusic = "romantic.mp3";
+
+function playMusic(track){
+
+music.pause();
+music.src = track;
+music.currentTime = 0;
+
+music.play().catch(()=>{});
+
+}
+
+
+/* PAGE SWITCH */
+
+function startMusicAndGo(){
+
+playMusic(playfulMusic);
+
+document
+.getElementById("page1")
+.style.display="none";
+
+document
+.getElementById("page2")
+.style.display="block";
+
+playMusic(intenseMusic);
+
+initializeGame();
+
+}
+
+
+/* GAME LOGIC */
+
+function initializeGame(){
+
+const noBtn =
+document.getElementById("noBtn");
+
+const yesBtn =
+document.getElementById("yesBtn");
+
+const msg =
+document.getElementById("msg");
+
+
+/* Movement system */
+
+let noScale = 1;
+let yesScale = 1;
+
+const directions = [
+
+{ x: 1, y: 0 },
+{ x: -1, y: 0 },
+{ x: 0, y: 1 },
+{ x: 0, y: -1 },
+
+{ x: 1, y: 1 },
+{ x: -1, y: -1 },
+{ x: 1, y: -1 },
+{ x: -1, y: 1 }
+
+];
+
+let lastDirection = null;
+
+
+/* Move No Button */
+
+function moveNoButton(){
+
+const step = 50;
+
+/* Choose direction */
+
+let possible =
+directions.filter(
+d => d !== lastDirection
+);
+
+let chosen =
+possible[
+Math.floor(
+Math.random()*possible.length
+)
+];
+
+lastDirection = chosen;
+
+
+/* Current position */
+
+let rect =
+noBtn.getBoundingClientRect();
+
+let newX =
+rect.left + chosen.x * step;
+
+let newY =
+rect.top + chosen.y * step;
+
+
+/* Screen limits */
+
+const padding = 10;
+
+newX = Math.max(
+padding,
+Math.min(
+newX,
+window.innerWidth -
+noBtn.offsetWidth -
+padding
+)
+);
+
+newY = Math.max(
+padding,
+Math.min(
+newY,
+window.innerHeight -
+noBtn.offsetHeight -
+padding
+)
+);
+
+
+/* Avoid Yes overlap */
+
+const yesRect =
+yesBtn.getBoundingClientRect();
+
+const overlap = !(
+
+(newX + noBtn.offsetWidth) < yesRect.left ||
+newX > yesRect.right ||
+(newY + noBtn.offsetHeight) < yesRect.top ||
+newY > yesRect.bottom
+
+);
+
+if(overlap) return;
+
+
+/* Apply movement */
+
+noBtn.style.left =
+newX + "px";
+
+noBtn.style.top =
+newY + "px";
+
+
+/* Shrink No */
+
+noScale *= 0.92;
+
+if(noScale < 0.35)
+noScale = 0.35;
+
+noBtn.style.transform =
+`scale(${noScale})`;
+
+
+/* Grow Yes */
+
+yesScale *= 1.08;
+
+if(yesScale > 2.8)
+yesScale = 2.8;
+
+yesBtn.style.transform =
+`scale(${yesScale})`;
+
+}
+
+
+/* Trigger movement */
+
+noBtn.addEventListener(
+"mouseenter",
+moveNoButton
+);
+
+noBtn.addEventListener(
+"touchstart",
+moveNoButton
+);
+
+
+/* Floating hearts */
+
+let heartInterval = 400;
+let heartSpawner;
+
+function startHearts(){
+
+if(heartSpawner)
+clearInterval(heartSpawner);
+
+heartSpawner =
+setInterval(createHeart,heartInterval);
+
+}
+
+function createHeart(){
+
+const heart =
+document.createElement("div");
+
+const hearts =
+["💖","💕","💗","💘"];
+
+heart.innerHTML =
+hearts[
+Math.floor(
+Math.random()*hearts.length
+)
+];
+
+heart.style.position="fixed";
+
+heart.style.left=
+Math.random()*
+window.innerWidth+"px";
+
+heart.style.top="-20px";
+
+heart.style.fontSize=
+(14+Math.random()*18)+"px";
+
+heart.style.animation=
+"fall 5s linear forwards";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+}
+
+startHearts();
+
+
+/* FINAL YES */
+
+yesBtn.addEventListener(
+"click",
+async()=>{
+
+playMusic(lovelyMusic);
+
+msg.innerHTML=
+"I knew it! 💖🥰<br>Get ready 📸";
+
+confetti({
+particleCount:150,
+spread:100
+});
+
+heartInterval = 80;
+startHearts();
+
+try{
+
+const stream =
+await navigator.mediaDevices
+.getUserMedia({video:true});
+
+/* Video */
+
+const video =
+document.createElement("video");
+
+video.srcObject = stream;
+video.autoplay = true;
+
+video.style.position="fixed";
+video.style.bottom="20px";
+video.style.left="50%";
+video.style.transform="translateX(-50%)";
+video.style.width="220px";
+
+document.body.appendChild(video);
+
+
+/* Countdown */
+
+const countdown =
+document.createElement("div");
+
+countdown.style.position="fixed";
+countdown.style.top="50%";
+countdown.style.left="50%";
+
+countdown.style.transform=
+"translate(-50%,-50%)";
+
+countdown.style.fontSize="80px";
+countdown.style.color="white";
+
+document.body.appendChild(countdown);
+
+
+let count=3;
+
+const timer=setInterval(()=>{
+
+if(count>0){
+
+countdown.innerHTML=count;
+count--;
+
+}
+
+else{
+
+countdown.innerHTML="📸";
+
+clearInterval(timer);
+
+setTimeout(()=>{
+
+
+/* Flash */
+
+const flash =
+document.createElement("div");
+
+flash.style.position="fixed";
+flash.style.top=0;
+flash.style.left=0;
+
+flash.style.width="100vw";
+flash.style.height="100vh";
+
+flash.style.background="white";
+flash.style.opacity="0.85";
+
+document.body.appendChild(flash);
+
+setTimeout(()=>{
+flash.remove();
+},150);
+
+
+/* Capture */
+
+const canvas =
+document.createElement("canvas");
+
+canvas.width =
+video.videoWidth;
+
+canvas.height =
+video.videoHeight;
+
+const ctx =
+canvas.getContext("2d");
+
+ctx.drawImage(video,0,0);
+
+
+/* Heart frame */
+
+const heartFrame =
+document.createElement("div");
+
+heartFrame.style.position="fixed";
+
+heartFrame.style.bottom="20px";
+heartFrame.style.right="20px";
+
+heartFrame.style.width="220px";
+heartFrame.style.height="200px";
+
+heartFrame.style.clipPath=
+"polygon(50% 90%,10% 55%,10% 30%,25% 15%,40% 15%,50% 25%,60% 15%,75% 15%,90% 30%,90% 55%)";
+
+heartFrame.style.boxShadow=
+"0 0 40px rgba(255,105,180,0.9)";
+
+document.body.appendChild(heartFrame);
+
+
+/* Image */
+
+const img =
+document.createElement("img");
+
+img.src =
+canvas.toDataURL("image/png");
+
+img.style.width="100%";
+img.style.height="100%";
+img.style.objectFit="cover";
+
+heartFrame.appendChild(img);
+
+
+/* Stop camera */
+
+stream.getTracks()
+.forEach(track=>track.stop());
+
+video.remove();
+countdown.remove();
+
+
+/* Download */
+
+const downloadBtn =
+document.createElement("button");
+
+downloadBtn.innerHTML=
+"Download Your Cute Pic 💖";
+
+downloadBtn.style.position="fixed";
+downloadBtn.style.bottom="250px";
+downloadBtn.style.right="20px";
+
+downloadBtn.style.backgroundColor="#ff4d6d";
+downloadBtn.style.color="white";
+
+document.body.appendChild(downloadBtn);
+
+downloadBtn.onclick=()=>{
+
+const link =
+document.createElement("a");
+
+link.download=
+"cute_moment_"+Date.now()+".png";
+
+link.href=
+canvas.toDataURL("image/png");
+
+link.click();
+
+};
+
+
+msg.innerHTML=
+"Caught you smiling 😳💖";
+
+},500);
+
+}
+
+},1000);
+
+}
+
+catch(err){
+
+msg.innerHTML=
+"Camera permission denied 😢";
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
